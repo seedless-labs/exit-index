@@ -16,6 +16,7 @@ import { topPools, tokenRisk } from '../engine/src/pools.ts';
 import { grade } from '../engine/src/grade.ts';
 import { maxSellAtImpact } from '../engine/src/cp.ts';
 import { probeFee, USDC } from '../engine/src/index.ts';
+import { tracked, sourcesNow } from '../engine/src/sources.ts';
 
 const CAP = Number(process.env.LIMIT ?? 2000);
 const SIZES = [1_000, 10_000, 100_000];
@@ -229,7 +230,7 @@ async function main() {
     lpRemoved: tok.filter(r => r.lpRemoved).length,
   };
   rows.sort((a, b) => b.capUsd - a.capUsd);
-  const snap = { version: 1, label: 'Solana DEX-executable', maxImpactPct: MAX_IMPACT, sizes: SIZES, headline, rows };
+  const snap = { version: 1, label: 'Solana DEX-executable', maxImpactPct: MAX_IMPACT, sizes: SIZES, headline, rows, sources: sourcesNow() };
   writeJson(`${OUT}/snapshot-${date}.json`, snap);
   writeJson(`${OUT}/latest.json`, snap);
   const hist = readJson<any[]>(`${OUT}/history.json`, []).filter(h => h.date !== date);
@@ -243,7 +244,6 @@ async function main() {
 }
 
 // ---------- nightly wrapper: wait for network, retry, always ping the owner ----------
-const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 async function waitForNetwork(host = 'pro-api.coingecko.com', tries = 30) {
   for (let i = 0; i < tries; i++) {
     try { await lookup(host); return true; } catch { await sleep(20_000); }
@@ -272,7 +272,7 @@ async function nightly() {
   for (let a = 1; a <= ATTEMPTS; a++) {
     if (!(await waitForNetwork())) { last = new Error('no network for 10 min'); continue; }
     try {
-      const s = await main();
+      const s = await tracked(main);
       await ping(`exit-index nightly OK ${s.date}${a > 1 ? ` (attempt ${a})` : ''}\n${s.tokens} tokens, median sellable ${fmt(s.medianSellableSharePct, 2)}%, unsellable ${fmt(s.unsellablePct, 2)}%, ${s.seconds}s, ${s.cgCalls} cg calls`);
       return;
     } catch (e) {

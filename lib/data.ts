@@ -43,7 +43,8 @@ export type Headline = {
   regListed?: number;   // of those, how many are registered
 };
 
-export type Index = { version: number; label: string; maxImpactPct: number; sizes: number[]; headline: Headline; rows: Row[] };
+export type Source = { source: string; label: string; use: string; calls: number; endpoints: string[] };
+export type Index = { version: number; label: string; maxImpactPct: number; sizes: number[]; headline: Headline; rows: Row[]; sources?: Source[] };
 
 const sig = (n: number) => (n === 0 ? 0 : Number(n.toPrecision(4)));
 
@@ -74,6 +75,13 @@ export function slim(raw: any, sizes: number[]): Row {
   };
 }
 
+// Only known fields of the batch's sources list reach the site.
+export function slimSources(raw: unknown): Source[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.map((s: any) => ({ source: String(s.source), label: String(s.label), use: String(s.use),
+    calls: Number(s.calls) || 0, endpoints: Array.isArray(s.endpoints) ? s.endpoints.map(String).slice(0, 12) : [] }));
+}
+
 export function slimIndex(raw: any): Index {
   const sizes: number[] = raw.sizes ?? [1000, 10000, 100000];
   return {
@@ -82,6 +90,7 @@ export function slimIndex(raw: any): Index {
     maxImpactPct: raw.maxImpactPct,
     sizes,
     headline: raw.headline,
+    sources: slimSources(raw.sources),
     rows: (raw.rows ?? []).map((r: any) => slim(r, sizes)).sort((a: Row, b: Row) => b.cap - a.cap),
   };
 }
