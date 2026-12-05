@@ -181,3 +181,9 @@ footer a { color:var(--dim); }
 .regcmp { display:grid; gap:18px; max-width:720px; }
 .regcmp .ends { margin:0 0 8px; }
 td .cls.reg { color:var(--dim); }
+
+details.src { margin-top:48px; font:12px var(--mono); color:var(--faint); }
+details.src summary { cursor:pointer; }
+details.src a { color:var(--dim); }
+details.src ul { margin:6px 0 0; padding-left:16px; line-height:1.7; }
+details.src code { font-size:11px; }
