@@ -29,6 +29,7 @@
     <p class="fig" id="h-share">…</p>
     <h1 class="lede" id="headline">of its price tag could actually be cashed out before the price drops <span id="h-max">5</span>%.</h1>
     <p class="sub" id="h-sub">loading tonight's snapshot…</p>
+    <p class="tonight" id="tonight" hidden><span id="tonight-t"></span> <a id="tonight-x" target="_blank" rel="noopener">share on x</a></p>
   </div>
   <figure class="wf" aria-hidden="true"><div class="waffle" id="waffle"></div><figcaption><span>1 square = 1% of listed value</span><span class="hot">■ sellable</span></figcaption></figure>
 </section>
@@ -83,7 +84,7 @@
 
 <div id="srcs"></div>
 
-<footer><span>Powered by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko</a></span><span>quotes: Jupiter</span><a href="https://bag-exit.seedlesslabs.xyz" rel="noopener">check your own bag on Bag Exit →</a><a href="https://github.com/seedless-labs/exit-index" rel="noopener">source on github</a><span>not financial advice</span></footer>
+<footer><span>Powered by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko</a></span><span>quotes: Jupiter</span><a href="https://github.com/seedless-labs/exit-index" rel="noopener">source on github</a><span>not financial advice</span></footer>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -132,6 +133,20 @@ function trend(hist) {
 }
 
 function median(a) { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+function tonight(ix, hist) {
+  const H = ix.headline, prev = hist.filter((d) => d.date < H.date).pop();
+  const parts = [`the typical small solana coin can cash out ${pct(H.medianSellableSharePct)} of its price tag`];
+  if (prev) { const d = H.medianSellableSharePct - prev.medianSellableSharePct;
+    parts[0] += Math.abs(d) < 0.005 ? ', flat on last night' : `, ${d > 0 ? 'up' : 'down'} ${Math.abs(d).toFixed(2)} pts on last night`; }
+  const toks = ix.rows.filter((r) => r.cls === 'token' && r.reg != null), yes = toks.filter((r) => r.reg), no = toks.filter((r) => !r.reg);
+  const a = median(yes.map((r) => r.share)), b = median(no.map((r) => r.share));
+  if (H.regChecked && a && b) parts.push(`coins in the solana foundation registry sell ${(a / b).toFixed(1)}× more of theirs`);
+  const t = 'tonight: ' + parts.join('. ') + '.';
+  $('tonight-t').textContent = t;
+  $('tonight-x').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t + '\n\nexit-value index, data from coingecko') + '&url=' + encodeURIComponent(location.origin);
+  $('tonight').hidden = false;
+}
+
 function registry(ix) {
   const H = ix.headline, toks = ix.rows.filter((r) => r.cls === 'token' && r.reg != null);
   const sec = $('regcmp').closest('.sec');
@@ -191,7 +206,7 @@ function sources(ix) {
 }
 
 Promise.all([fetch('/data/rankings.json').then((r) => r.json()), fetch('/data/history.json').then((r) => r.json())])
-  .then(([ix, hist]) => { rows = ix.rows; i10 = Math.max(0, ix.sizes.indexOf(10000)); headline(ix); trend(hist); registry(ix); sources(ix); apply(); })
+  .then(([ix, hist]) => { rows = ix.rows; i10 = Math.max(0, ix.sizes.indexOf(10000)); headline(ix); trend(hist); registry(ix); tonight(ix, hist); sources(ix); apply(); })
   .catch(() => { $('h-sub').textContent = 'could not load tonight’s snapshot, refresh to retry.'; });
 </script>
 <script>(function(){var b=document.getElementById("theme-t"),d=document.documentElement,m=document.querySelector('meta[name="theme-color"]');function s(t){d.dataset.theme=t;b.setAttribute("aria-label",t==="dark"?"switch to light mode":"switch to dark mode");b.setAttribute("aria-pressed",t==="dark");if(m)m.setAttribute("content",t==="dark"?"#0b0b0a":"#fafaf9")}s(d.dataset.theme);b.addEventListener("click",function(){var t=d.dataset.theme==="dark"?"light":"dark";s(t);try{localStorage.setItem("theme",t)}catch(e){}})})()</script>
