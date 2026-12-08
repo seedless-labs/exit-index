@@ -187,3 +187,5 @@ details.src summary { cursor:pointer; }
 details.src a { color:var(--dim); }
 details.src ul { margin:6px 0 0; padding-left:16px; line-height:1.7; }
 details.src code { font-size:11px; }
+.hero .tonight { font-size:15px; margin:14px 0 0; max-width:56ch; color:var(--ink, inherit); }
+.hero .tonight a { color:var(--hot); white-space:nowrap; }

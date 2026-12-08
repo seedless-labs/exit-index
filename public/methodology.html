@@ -54,7 +54,7 @@
 
 <h2>red team: where this is wrong</h2>
 <ul>
-  <li><b>One sell, one moment.</b> We measure a single market sell at 02:00 WAT. A patient seller who splits the exit over hours gets more, because pools refill between sells. That's what <a href="https://bag-exit.seedlesslabs.xyz">Bag Exit</a> plans for. The index measures what's there right now.</li>
+  <li><b>One sell, one moment.</b> We measure a single market sell at 02:00 WAT. A patient seller who splits the exit over hours gets more, because pools refill between sells. That's what  plans for. The index measures what's there right now.</li>
   <li><b>Total supply flatters caps.</b> Listed value uses total supply, including locked and unvested tokens. That makes the unsellable share look worse than "circulating" figures would. We keep it because it's the number traders see.</li>
   <li><b>Modelled rows see one pool.</b> They only cover the main pool, and that pool holds at least half the liquidity. Jupiter could route part of a sell through others, so modelled sellable is a mild underestimate.</li>
   <li><b>The fit is constant-product.</b> Quoted rows fit a constant-product curve to a concentrated-liquidity book. A CLMM can be deep near the price and thin past it, so the 5% line can be off in either direction. These rows lose 5 points for it.</li>
@@ -77,7 +77,7 @@
 <p>Pool lists, pool trades, token metadata and holder concentration come from the <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a>. Reserves come from Solana RPC. Routed quotes come from Jupiter. The site only publishes what's derived from them, refreshed every night.</p>
 
 </div>
-<footer><span>Powered by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko</a></span><span>quotes: Jupiter</span><a href="https://bag-exit.seedlesslabs.xyz" rel="noopener">Bag Exit</a><a href="https://github.com/seedless-labs/exit-index" rel="noopener">source on github</a><span>not financial advice</span></footer>
+<footer><span>Powered by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko</a></span><span>quotes: Jupiter</span><a href="https://github.com/seedless-labs/exit-index" rel="noopener">source on github</a><span>not financial advice</span></footer>
 </main>
 <script>
 const NAMES = { 'pumpswap': 'PumpSwap', 'raydium-v4': 'Raydium v4', 'raydium-cpmm': 'Raydium CPMM' };

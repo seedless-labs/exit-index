@@ -1,8 +1,10 @@
 # Exit-Value Index
 
+**The typical small Solana token can only cash out about 1.2% of its price tag before the price drops 5%.** Measured every night across up to 2,000 tokens.
+
 How much of each Solana long-tail token you could actually sell, and how much would just disappear into price impact.
 
-**The guarantee:** every number is computed from onchain pool reserves and live Jupiter quotes, graded A to D for how far to trust it, and backtested against 3,222 real sells.
+**Built on CoinGecko onchain data:** CoinGecko picks the tokens (pool megafilter), finds each token's pools, supplies the listed value we measure against, and gives the real trades we backtest on. We add the exit math on top: onchain reserves, Jupiter quotes, A to D grades, and a backtest against 3,222 real sells.
 
 Live: https://exit-index.seedlesslabs.xyz
 
@@ -13,13 +15,11 @@ Every night it measures up to 2,000 active Solana tokens. For each one it works 
 - **Methodology** (`/methodology`): the method, a red-team section and accuracy figures. The calibration is against onchain pool reserves. The backtest covers 3,222 real sells of $200 or more: median error 0.26pp on Raydium and 0.59pp on PumpSwap
 - **Grades A to D** show how far to trust a number. They are not a verdict on the token
 
-Quotes come from onchain constant-product pool reserves where they can, and from Jupiter's routed quote otherwise. Token data is [powered by CoinGecko](https://www.coingecko.com/en/api). Each night every coin is also checked against the Solana Foundation token registry ([tokens.xyz](https://www.tokens.xyz/)): registered or not, registry risk grade, and any live advisory. Tonight's split: 9% of coins are registered, and the typical registered coin can sell 5× more of its price tag.
+Token universe, pools, listed values and trades are [powered by CoinGecko](https://www.coingecko.com/en/api). Exit quotes come from onchain constant-product pool reserves where they can, and from Jupiter's routed quote otherwise. Each night every coin is also checked against the Solana Foundation token registry ([tokens.xyz](https://www.tokens.xyz/)): registered or not, registry risk grade, and any live advisory. Tonight's split: 9% of coins are registered, and the typical registered coin can sell 5× more of its price tag.
 
 ![home](docs/1-home.png)
 ![trend, registry split, rankings](docs/2-rankings.png)
 ![token page](docs/3-token.png)
-
-Companion app: [Bag Exit](https://bag-exit.seedlesslabs.xyz) scans a wallet and builds a staged sell plan from the same engine.
 
 ## Layout
 
@@ -48,7 +48,7 @@ All calls run in the nightly batch (`batch/batch.ts` and `engine/src/pools.ts`),
 
 ## What is new (Long Tail hackathon)
 
-All of it. First commit inside the 1-15 Dec build window. The exit-value engine is our own, written in the window, and shared with the sister entry [Bag Exit](https://github.com/seedless-labs/bag-exit) (trading track).
+All of it. First commit inside the 1-15 Dec build window. The index, nightly batch, grades, backtest, registry check and site were all written in the window.
 
 ## Run
 
