@@ -1,6 +1,6 @@
 #!/bin/bash
-# Nightly publish: starts 02:45 after the 02:00 batch in ~/longtail. Waits up to 90 min for today's
-# batch (it retries on network failure), deploys, and DMs the owner on pass or fail via the WCKD bot.
+# Nightly publish: starts 02:45 after the 02:00 batch in ~/longtail. Waits up to 4h for today's
+# batch (~2.5h for 2,000 tokens; it retries on network failure), deploys, and DMs the owner on pass or fail via the WCKD bot.
 set -uo pipefail
 NODE="$HOME/.nvm/versions/node/v24.22.3/bin/node"
 LOG="$HOME/longtail/data/publish.log"
@@ -18,7 +18,7 @@ ping() {  # never fails the script
 
 echo "=== $(date -u +%FT%TZ) publish start" >> "$LOG"
 today=$(date -u +%F)
-for _ in $(seq 1 45); do
+for _ in $(seq 1 120); do
   d=$("$NODE" -e 'try{process.stdout.write(require(process.argv[1]).headline.date)}catch{}' "$LATEST" 2>/dev/null)
   [ "$d" = "$today" ] && break
   sleep 120
