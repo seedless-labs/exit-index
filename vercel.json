@@ -9,6 +9,7 @@
   },
   "rewrites": [
     { "source": "/t/:mint", "destination": "/api/token?mint=:mint" },
-    { "source": "/methodology", "destination": "/methodology.html" }
+    { "source": "/methodology", "destination": "/methodology.html" },
+    { "source": "/recipe", "destination": "/recipe.html" }
   ]
 }
