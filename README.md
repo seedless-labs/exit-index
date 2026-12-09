@@ -8,6 +8,8 @@ How much of each Solana long-tail token you could actually sell, and how much wo
 
 Live: https://exit-index.seedlesslabs.xyz
 
+Demo video (100s): https://exit-index.seedlesslabs.xyz/demo.mp4
+
 Every night it measures up to 2,000 active Solana tokens. For each one it works out how much USDC you could sell within 5% price impact, compares that with the token's listed market value, and ranks the results. The headline is the median sellable share. Most long-tail "value" can't be sold at the quoted price.
 
 - **Rankings**: sortable and filterable, with a sellable sliver bar for every token
