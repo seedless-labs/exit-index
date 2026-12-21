@@ -1,20 +1,20 @@
 {
-  "at": "2026-12-20T12:37:37.116Z",
+  "at": "2026-12-21T02:58:06.338Z",
   "minUsd": 200,
   "maxSnapAgeS": 900,
-  "sells": 84338,
+  "sells": 94708,
   "types": {
     "pumpswap": {
-      "n": 80658,
-      "medianAbsErrPp": 0.644,
-      "p90AbsErrPp": 1.54,
-      "medianBiasPp": 0.615
+      "n": 90299,
+      "medianAbsErrPp": 0.639,
+      "p90AbsErrPp": 1.611,
+      "medianBiasPp": 0.607
     },
     "raydium": {
-      "n": 3680,
+      "n": 4409,
       "medianAbsErrPp": 0.248,
-      "p90AbsErrPp": 1.439,
-      "medianBiasPp": 0.24
+      "p90AbsErrPp": 1.754,
+      "medianBiasPp": 0.239
     }
   }
 }
